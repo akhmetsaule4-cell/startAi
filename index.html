@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QazAI Start — экоплатформа быстрого старта для предпринимателей Казахстана</title>
+<meta name="description" content="No-code экосистема для запуска ИИ-ассистентов и ботов для малого бизнеса Казахстана. Стартовые наборы по нишам, каналы WhatsApp/Telegram/сайт, мини-CRM, оплата в тенге, казахский и русский языки.">
+<style>
+  :root{
+    --navy:#0B1F3A;
+    --navy-2:#12294A;
+    --blue:#0A7EA4;
+    --cyan:#00AFCA;
+    --gold:#FEC50C;
+    --bg:#F5F8FB;
+    --card:#FFFFFF;
+    --text:#12233B;
+    --muted:#5B6B80;
+    --line:#DCE5EF;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(11,31,58,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    color:var(--text);
+    background:var(--bg);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+
+  .container{width:min(1160px,92%);margin:0 auto}
+
+  /* Якорь не уезжает под липкую шапку */
+  section[id]{scroll-margin-top:84px}
+
+  /* ===== Header ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,31,58,.96);
+    backdrop-filter:blur(10px);
+    color:#fff;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+  .logo-mark{
+    width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(135deg,var(--cyan),var(--blue));
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;
+    flex-shrink:0;
+  }
+  .logo small{display:block;font-weight:400;font-size:11px;opacity:.7;line-height:1.2}
+  .nav-links{display:flex;gap:26px;align-items:center;font-size:14.5px}
+  .nav-links a{opacity:.85;transition:.2s}
+  .nav-links a:hover{opacity:1;color:var(--gold)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:11px 20px;border-radius:10px;font-weight:600;font-size:14.5px;
+    border:1px solid transparent;cursor:pointer;transition:.2s;white-space:nowrap;
+    font-family:inherit;
+  }
+  .btn-primary{background:var(--gold);color:var(--navy)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(254,197,12,.35)}
+  .btn-ghost{border-color:rgba(255,255,255,.25);color:#fff;background:transparent}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .btn-outline{border-color:var(--blue);color:var(--blue);background:#fff}
+  .btn-outline:hover{background:var(--blue);color:#fff}
+  .burger{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer;padding:4px 8px}
+
+  /* ===== Hero ===== */
+  .hero{
+    background:
+      radial-gradient(900px 400px at 80% -10%, rgba(0,175,202,.28), transparent 60%),
+      radial-gradient(700px 380px at 10% 110%, rgba(254,197,12,.16), transparent 60%),
+      linear-gradient(160deg,var(--navy),var(--navy-2));
+    color:#fff;padding:84px 0 72px;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:600;
+    background:rgba(0,175,202,.16);border:1px solid rgba(0,175,202,.4);color:#9FE7F5;
+    margin-bottom:20px;
+  }
+  .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(0,175,202,.25)}
+  .hero h1{font-size:clamp(30px,4.2vw,48px);line-height:1.12;margin:0 0 18px;letter-spacing:-.5px}
+  .hero h1 span{color:var(--gold)}
+  .hero p.lead{font-size:17px;opacity:.88;max-width:560px;margin:0 0 28px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;border-top:1px solid rgba(255,255,255,.14);padding-top:22px}
+  .hero-stats b{display:block;font-size:24px;color:#fff;letter-spacing:-.3px}
+  .hero-stats small{font-size:12.5px;opacity:.7;line-height:1.3;display:block;margin-top:2px}
+
+  .hero-card{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:20px;padding:22px;backdrop-filter:blur(6px);
+  }
+  .hero-card h4{margin:0 0 14px;font-size:14px;opacity:.85;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+  .chat{display:flex;flex-direction:column;gap:10px}
+  .msg{padding:10px 14px;border-radius:14px;font-size:14px;max-width:85%;line-height:1.45}
+  .msg.in{background:rgba(255,255,255,.1);align-self:flex-start;border-bottom-left-radius:4px}
+  .msg.out{background:var(--cyan);color:#04222B;align-self:flex-end;border-bottom-right-radius:4px;font-weight:500}
+  .chat-note{margin-top:14px;font-size:12px;opacity:.65;text-align:center}
+
+  /* ===== Sections ===== */
+  section{padding:74px 0}
+  .section-head{max-width:720px;margin-bottom:40px}
+  .eyebrow{
+    display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+    color:var(--blue);margin-bottom:10px;
+  }
+  .section-head h2{font-size:clamp(24px,3vw,34px);line-height:1.2;margin:0 0 12px;letter-spacing:-.4px}
+  .section-head p{margin:0;color:var(--muted);font-size:16px}
+
+  /* ===== Problem ===== */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;box-shadow:var(--shadow);
+  }
+  .card h3{margin:0 0 8px;font-size:18px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .card-icon{
+    width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+    background:rgba(10,126,164,.1);color:var(--blue);font-size:20px;margin-bottom:14px;font-weight:700;
+  }
+  .problem .card{border-left:4px solid #E4572E}
+
+  /* ===== Product blocks ===== */
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .feature{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;transition:.2s;
+  }
+  .feature:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#BFD7E8}
+  .feature .num{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:1px}
+  .feature h3{font-size:16px;margin:8px 0 6px}
+  .feature p{margin:0;font-size:13.5px;color:var(--muted)}
+
+  /* ===== Starter kits ===== */
+  .kits{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .kit{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;display:flex;flex-direction:column;position:relative;overflow:hidden;
+    cursor:pointer;transition:.2s;
+  }
+  .kit:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#BFD7E8}
+  .kit::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--cyan)}
+  .kit h3{margin:0 0 4px;font-size:17px}
+  .kit .tag{font-size:12px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px}
+  .kit ul{margin:0 0 16px;padding-left:18px;color:var(--muted);font-size:14px}
+  .kit li{margin-bottom:4px}
+  .kit .time{font-size:13px;font-weight:600;color:var(--navy);background:rgba(254,197,12,.18);padding:7px 12px;border-radius:8px;align-self:flex-start}
+  .kit .more{
+    margin-top:12px;font-size:12.5px;font-weight:600;color:var(--blue);
+    display:inline-flex;align-items:center;gap:5px;
+  }
+  .kit .more::after{content:"→";transition:.2s}
+  .kit:hover .more::after{transform:translateX(3px)}
+
+  /* ===== How ===== */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative}
+  .step::before{
+    counter-increment:step;content:counter(step);
+    position:absolute;top:-14px;left:22px;width:34px;height:34px;border-radius:10px;
+    background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:15px;
+  }
+  .step h3{margin:18px 0 8px;font-size:17px}
+  .step p{margin:0;color:var(--muted);font-size:14.5px}
+
+  /* ===== Pricing ===== */
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  .plan{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;
+  }
+  .plan.featured{border-color:var(--gold);box-shadow:0 14px 34px rgba(254,197,12,.22);position:relative}
+  .plan.featured::after{
+    content:"Популярный";position:absolute;top:-11px;right:20px;
+    background:var(--gold);color:var(--navy);font-size:11.5px;font-weight:700;
+    padding:4px 10px;border-radius:999px;
+  }
+  .plan h3{margin:0 0 4px;font-size:18px}
+  .plan .price{font-size:30px;font-weight:800;letter-spacing:-.6px;margin:6px 0 2px}
+  .plan .price small{font-size:14px;font-weight:500;color:var(--muted)}
+  .plan .desc{font-size:13.5px;color:var(--muted);margin-bottom:16px}
+  .plan ul{margin:0 0 20px;padding-left:18px;font-size:14px;color:var(--text)}
+  .plan li{margin-bottom:6px}
+  .plan .btn{margin-top:auto}
+  .pricing-note{margin-top:18px;font-size:13px;color:var(--muted);text-align:center}
+
+  /* ===== Table ===== */
+  .table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+  th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#F0F5FA;font-size:12.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:700}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:600}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600}
+  .pill.kz{background:rgba(0,175,202,.14);color:var(--blue)}
+  .pill.us{background:rgba(228,87,46,.12);color:#B8431F}
+
+  /* ===== Roadmap ===== */
+  .roadmap{position:relative;padding-left:26px}
+  .roadmap::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--cyan),var(--gold))}
+  .rm-item{position:relative;padding:0 0 26px 18px}
+  .rm-item::before{content:"";position:absolute;left:-24px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--cyan);border:3px solid #fff;box-shadow:0 0 0 2px var(--cyan)}
+  .rm-item h3{margin:0 0 4px;font-size:16.5px}
+  .rm-item .when{font-size:12.5px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.6px}
+  .rm-item p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+  /* ===== Compliance ===== */
+  .compliance{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .comp{background:#FFFDF5;border:1px solid #F1E3B0;border-radius:var(--radius);padding:20px}
+  .comp h3{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:8px}
+  .comp h3::before{content:"⚖";font-size:15px}
+  .comp p{margin:0;font-size:14px;color:#5C5233}
+
+  /* ===== CTA / form ===== */
+  .cta{
+    background:linear-gradient(160deg,var(--navy),var(--navy-2));
+    color:#fff;border-radius:24px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+  }
+  .cta h2{margin:0 0 12px;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.4px}
+  .cta p{margin:0;opacity:.85;font-size:15.5px}
+  form{display:grid;gap:12px}
+  .field{display:grid;gap:6px}
+  .field label{font-size:13px;opacity:.8}
+  .field input,.field select{
+    width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);
+    background:rgba(255,255,255,.08);color:#fff;font-size:14.5px;font-family:inherit;
+  }
+  .field input::placeholder{color:rgba(255,255,255,.5)}
+  .field select option{color:#12233B}
+  .form-note{font-size:12px;opacity:.65;margin-top:4px}
+  .form-success{
+    display:none;background:rgba(31,157,107,.18);border:1px solid rgba(31,157,107,.5);
+    padding:14px 16px;border-radius:10px;font-size:14px;color:#C8F5DF;
+  }
+  .cta-contacts{
+    grid-column:1 / -1;
+    display:flex;flex-wrap:wrap;gap:22px;
+    margin-top:8px;padding-top:20px;
+    border-top:1px solid rgba(255,255,255,.14);
+  }
+
+  /* ===== Contacts (footer + CTA) ===== */
+  .contact-list{list-style:none;margin:0;padding:0;font-size:14px}
+  .contact-list li{margin-bottom:9px}
+  .contact-item{
+    display:inline-flex;align-items:center;gap:9px;
+    color:#fff;opacity:.9;text-decoration:none;
+    transition:.2s;line-height:1.3;
+  }
+  .contact-item svg{flex-shrink:0;color:var(--gold)}
+  .contact-item:hover{opacity:1;color:var(--gold)}
+  .contact-item span{word-break:break-word}
+
+  /* ===== Modal ===== */
+  .modal-overlay{
+    position:fixed;inset:0;z-index:100;
+    background:rgba(11,31,58,.72);backdrop-filter:blur(4px);
+    display:none;align-items:center;justify-content:center;padding:20px;
+  }
+  .modal-overlay.open{display:flex}
+  .modal{
+    background:#fff;border-radius:20px;max-width:560px;width:100%;
+    max-height:88vh;overflow-y:auto;padding:30px;
+    box-shadow:0 24px 60px rgba(0,0,0,.35);
+    animation:modalIn .22s ease;
+    position:relative;
+  }
+  @keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+  .modal-close{
+    position:absolute;top:16px;right:16px;
+    background:#F0F5FA;border:0;width:34px;height:34px;border-radius:9px;
+    font-size:20px;line-height:1;cursor:pointer;color:var(--muted);
+    display:grid;place-items:center;
+  }
+  .modal-close:hover{background:#E2EBF4;color:var(--text)}
+  .modal .tag{font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.6px}
+  .modal h3{margin:6px 0 14px;font-size:22px;letter-spacing:-.3px;padding-right:40px}
+  .modal h4{margin:18px 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+  .modal ul{margin:0;padding-left:20px;font-size:14.5px;color:var(--text)}
+  .modal li{margin-bottom:7px}
+  .modal .modal-time{
+    display:inline-block;margin-top:16px;font-size:13px;font-weight:600;
+    color:var(--navy);background:rgba(254,197,12,.2);padding:8px 14px;border-radius:9px;
+  }
+  .modal .modal-note{margin-top:16px;font-size:13px;color:var(--muted);line-height:1.5}
+  .modal .btn{margin-top:20px;width:100%}
+
+  /* ===== Footer ===== */
+  footer{background:var(--navy);color:#fff;padding:40px 0 28px;margin-top:20px}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;margin-bottom:28px}
+  footer h4{font-size:13px;text-transform:uppercase;letter-spacing:.8px;opacity:.6;margin:0 0 12px}
+  footer ul{list-style:none;margin:0;padding:0;font-size:14px;opacity:.85}
+  footer li{margin-bottom:7px}
+  footer a:hover{color:var(--gold)}
+  .disclaimer{font-size:12.5px;opacity:.6;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;line-height:1.5}
+
+  /* ===== Responsive ===== */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-card{display:none}
+    .hero-stats{grid-template-columns:repeat(2,1fr)}
+    .grid-4{grid-template-columns:repeat(2,1fr)}
+    .kits,.grid-3,.steps,.pricing{grid-template-columns:1fr 1fr}
+    .cta{grid-template-columns:1fr;padding:34px}
+  }
+  @media (max-width:640px){
+    .nav-links{
+      position:absolute;top:68px;left:0;right:0;background:var(--navy);
+      flex-direction:column;gap:0;padding:10px 0;display:none;border-bottom:1px solid rgba(255,255,255,.1);
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{width:100%;padding:12px 5%;font-size:15px}
+    .burger{display:block}
+    .grid-4,.kits,.grid-3,.steps,.pricing,.compliance,.footer-grid{grid-template-columns:1fr}
+    section{padding:52px 0}
+    .hero{padding:56px 0 48px}
+    .modal{padding:24px;border-radius:16px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">
+      <span class="logo-mark">QS</span>
+      <span>QazAI Start<small>экоплатформа быстрого старта</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#problem">Проблема</a>
+      <a href="#product">Платформа</a>
+      <a href="#kits">Стартовые наборы</a>
+      <a href="#pricing">Тарифы</a>
+      <a href="#roadmap">Дорожная карта</a>
+      <a href="#contact" class="btn btn-primary" style="padding:9px 16px">Оставить заявку</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge">No-code · казахский и русский · оплата в тенге</span>
+      <h1>Запустите ИИ-ассистента для бизнеса <span>за один день</span>. Без программиста.</h1>
+      <p class="lead">QazAI Start — экосистема для предпринимателей Казахстана: конструктор агентов, готовые стартовые наборы по нишам, каналы WhatsApp/Telegram/сайт, мини-CRM и шлюз к моделям с оплатой в тенге.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Получить доступ к бете</a>
+        <a href="#kits" class="btn btn-ghost">Смотреть стартовые наборы</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>1,97 млн</b><small>субъектов МСП в РК</small></div>
+        <div><b>1 день</b><small>до первого рабочего бота (цель KPI)</small></div>
+        <div><b>KZ / RU</b><small>два языка с первого дня</small></div>
+        <div><b>₸</b><small>тарифы, договор, токены — в тенге</small></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h4>Пример: бот салона</h4>
+      <div class="chat">
+        <div class="msg in">Сәлеметсіз бе! Можно записаться на маникюр в субботу?</div>
+        <div class="msg out">Здравствуйте! В субботу свободно 11:00, 14:30 и 17:00. На какое время записать?</div>
+        <div class="msg in">На 14:30</div>
+        <div class="msg out">Записала вас на 14:30. Напомню за день до визита. Нужен адрес салона?</div>
+      </div>
+      <div class="chat-note">Демо-сценарий. Реальный бот настраивается из стартового набора «Салон».</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem" class="problem">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Проблема</span>
+      <h2>ИИ нужен малому бизнесу, но «с нуля» — дорого, долго и не по-казахски</h2>
+      <p>Предпринимателю нужен не инструмент, а готовый результат: «открыл — подключил канал — бот работает».</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon">₸</div>
+        <h3>Дорого</h3>
+        <p>Разработчик, интеграции, модель, хостинг, безопасность и юридическая обвязка — неподъёмный бюджет для ИП и микро-бизнеса.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⏱</div>
+        <h3>Долго</h3>
+        <p>Корпоративные платформы рассчитаны на месяцы внедрения и штат ИТ. У предпринимателя нет ни того, ни другого.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">Қ</div>
+        <h3>Не по-казахски</h3>
+        <p>Зарубежные конструкторы считают в рублях и долларах, слабо говорят на казахском и не знают локальных каналов и платежей.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section id="product" style="background:#fff">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Состав платформы</span>
+      <h2>Один рабочий стол для предпринимателя</h2>
+      <p>Архитектура взята у корпоративных платформ, но упрощена под одного владельца бизнеса: шаблоны вместо настройки, цена за месяц в тенге.</p>
+    </div>
+    <div class="grid-4">
+      <div class="feature"><span class="num">01</span><h3>Конструктор агентов</h3><p>Сборка из шаблона за 5–10 шагов, тест-чат, версии и откат в один клик.</p></div>
+      <div class="feature"><span class="num">02</span><h3>Стартовые наборы</h3><p>Агент + шаблоны сообщений + интеграции + инструкция + KPI для конкретной ниши.</p></div>
+      <div class="feature"><span class="num">03</span><h3>Каналы и голос</h3><p>WhatsApp, Telegram, сайт-виджет, Instagram по правилам платформы, голосовой бот и ASR.</p></div>
+      <div class="feature"><span class="num">04</span><h3>Мини-CRM</h3><p>Контакты, сделки, записи, оплаты, история диалогов; импорт из Excel и связка с Bitrix24.</p></div>
+      <div class="feature"><span class="num">05</span><h3>Шлюз к моделям</h3><p>Казахстанские, open-source и зарубежные модели по лицензии. Маршрутизация по цене и языку, учёт токенов в тенге.</p></div>
+      <div class="feature"><span class="num">06</span><h3>База знаний (RAG)</h3><p>«Загрузи прайс, договор, FAQ — бот отвечает» с цитатой источника.</p></div>
+      <div class="feature"><span class="num">07</span><h3>Админ-панель</h3><p>Тариф, лимиты токенов, пользователи, журнал действий, отчёты по конверсии и экономии времени.</p></div>
+      <div class="feature"><span class="num">08</span><h3>Контроль и соответствие</h3><p>Подтверждение критичных действий человеком, маркировка ИИ, журнал событий, шаблоны согласий.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- KITS -->
+<section id="kits">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Стартовые наборы</span>
+      <h2>Готовые наборы «из коробки» по нишам Казахстана</h2>
+      <p>Нажмите на карточку, чтобы открыть подробный состав набора. Целевое время запуска — гипотеза, которая проверяется в закрытой бете.</p>
+    </div>
+    <div class="kits">
+      <div class="kit" data-kit="clinic">
+        <span class="tag">Медицина</span>
+        <h3>Клиника / медцентр</h3>
+        <ul>
+          <li>ИИ-администратор: запись, перенос, напоминания</li>
+          <li>Ответы по услугам и подготовке к приёму</li>
+          <li>Анкета пациента, голосовой бот для входящих</li>
+        </ul>
+        <span class="time">Запуск: 1–2 дня</span>
+        <span class="more">Подробнее</span>
+      </div>
+      <div class="kit" data-kit="salon">
+        <span class="tag">Услуги</span>
+        <h3>Салон / сервис</h3>
+        <ul>
+          <li>Запись, подтверждение, напоминание</li>
+          <li>Сбор отзывов и повторные визиты</li>
+          <li>WhatsApp, Instagram, Telegram, календарь</li>
+        </ul>
+        <span class="time">Запуск: несколько часов</span>
+        <span class="more">Подробнее</span>
+      </div>
+      <div class="kit" data-kit="shop">
+        <span class="tag">Торговля</span>
+        <h3>Магазин / онлайн-торговля</h3>
+        <ul>
+          <li>Бот-продавец: наличие, цены, заказы</li>
+          <li>Генерация описаний карточек товаров</li>
+          <li>Обработка возвратов</li>
+        </ul>
+        <span class="time">Запуск: 1 день</span>
+        <span class="more">Подробнее</span>
+      </div>
+      <div class="kit" data-kit="edu">
+        <span class="tag">Образование</span>
+        <h3>Школы и репетиторы</h3>
+        <ul>
+          <li>Приём заявок и пробный урок</li>
+          <li>Расписание и напоминания</li>
+          <li>Сбор оплат</li>
+        </ul>
+        <span class="time">Запуск: 1 день</span>
+        <span class="more">Подробнее</span>
+      </div>
+      <div class="kit" data-kit="food">
+        <span class="tag">Общепит</span>
+        <h3>Кафе и доставка</h3>
+        <ul>
+          <li>Меню, бронь, заказы</li>
+          <li>Акции и рассылки по согласию</li>
+          <li>Интеграция с POS при наличии API</li>
+        </ul>
+        <span class="time">Запуск: 1 день</span>
+        <span class="more">Подробнее</span>
+      </div>
+      <div class="kit" data-kit="start">
+        <span class="tag">С нуля</span>
+        <h3>Начинающий ИП</h3>
+        <ul>
+          <li>Лендинг, бот, мини-CRM</li>
+          <li>Шаблоны договора, счёта, КП</li>
+          <li>Контент-план и чек-лист регистрации</li>
+        </ul>
+        <span class="time">Запуск: 3–7 дней</span>
+        <span class="more">Подробнее</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section style="background:#fff">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Как это работает</span>
+      <h2>Три шага от регистрации до работающего ассистента</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>Выберите нишу</h3>
+        <p>Стартовый набор уже содержит сценарий, шаблоны сообщений, интеграции и инструкцию на казахском и русском.</p>
+      </div>
+      <div class="step">
+        <h3>Подключите канал</h3>
+        <p>WhatsApp, Telegram, сайт или голос — по официальным API. Никаких неофициальных обходов и рисков блокировки.</p>
+      </div>
+      <div class="step">
+        <h3>Запустите и проверьте</h3>
+        <p>Тест-чат, лимит расходов, режим «подтвердить перед отправкой». Дальше бот работает и собирает отчёты.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Тарифы</span>
+      <h2>Подписка в тенге + токены сверх лимита</h2>
+      <p>Структура «подписка + токены отдельно» перенята у корпоративных платформ, но цены и лимиты адаптированы под малый бизнес.</p>
+    </div>
+    <div class="pricing">
+      <div class="plan">
+        <h3>Старт</h3>
+        <div class="price">9 900 ₸<small>/мес</small></div>
+        <p class="desc">Для новичков, ИП и микро-бизнеса</p>
+        <ul>
+          <li>1 агент, 1 канал</li>
+          <li>До 1 000 диалогов в месяц</li>
+          <li>Мини-CRM</li>
+          <li>Токены включены</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Попробовать</a>
+      </div>
+      <div class="plan featured">
+        <h3>Бизнес</h3>
+        <div class="price">24 900 ₸<small>/мес</small></div>
+        <p class="desc">Для салонов, клиник, магазинов</p>
+        <ul>
+          <li>До 3 агентов, мультиканал</li>
+          <li>До 5 000 диалогов в месяц</li>
+          <li>База знаний (RAG)</li>
+          <li>Интеграция с CRM</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Выбрать</a>
+      </div>
+      <div class="plan">
+        <h3>Про</h3>
+        <div class="price">59 900 ₸<small>/мес</small></div>
+        <p class="desc">Для сетей и среднего бизнеса</p>
+        <ul>
+          <li>До 10 агентов, голос</li>
+          <li>Отчёты и роли</li>
+          <li>Подразделения и лимиты</li>
+          <li>Приоритетная поддержка</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Обсудить</a>
+      </div>
+    </div>
+    <p class="pricing-note">Цены — рабочие гипотезы, требуют проверки на бете. Дополнительно: токены сверх лимита, внедрение «под ключ» через партнёров (30 000–150 000 ₸), комиссия маркетплейса, white label для банков и телекомов.</p>
+  </div>
+</section>
+
+<!-- COMPETITORS -->
+<section style="background:#fff">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Чем отличаемся</span>
+      <h2>Не ещё один чат-бот, а экосистема быстрого старта</h2>
+      <p>На рынке Казахстана уже есть сильные игроки — но каждый закрывает только часть задачи.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Игрок</th><th>Фокус</th><th>Сегмент</th><th>Наше отличие</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Pleep <span class="pill kz">КЗ</span></td>
+            <td>Конструктор ИИ-ассистентов и «ИИ-продажники»</td>
+            <td>МСБ, продажи</td>
+            <td>Стартовые наборы по нишам, казахский, маркетплейс, партнёрская сеть, голос</td>
+          </tr>
+          <tr>
+            <td>Opkit (Pivot) <span class="pill kz">КЗ</span></td>
+            <td>ОС для МСБ: проекты, KPI, CRM, ИИ-агент</td>
+            <td>МСБ</td>
+            <td>Скорость старта, фокус на каналах и клиентской переписке, ниши</td>
+          </tr>
+          <tr>
+            <td>Kaspi <span class="pill kz">КЗ</span></td>
+            <td>Платежи, касса, контент для товаров</td>
+            <td>Партнёры Kaspi</td>
+            <td>Не конкурент напрямую — потенциальный партнёр и канал интеграции</td>
+          </tr>
+          <tr>
+            <td>Bitrix24 Казахстан <span class="pill kz">КЗ</span></td>
+            <td>CRM, задачи, ИИ-инструменты</td>
+            <td>Компании на Bitrix24</td>
+            <td>Готовые сценарии «из коробки», простота для новичка, интеграция вместо замены</td>
+          </tr>
+          <tr>
+            <td>D8N.ai / Documentolog <span class="pill kz">КЗ</span></td>
+            <td>Мультиагентный no-code для процессов</td>
+            <td>Корпорации, госсектор</td>
+            <td>Сегмент малого бизнеса, цена и простота</td>
+          </tr>
+          <tr>
+            <td>AiST Ai <span class="pill us">РФ</span></td>
+            <td>Платформа, агенты, шлюз к моделям</td>
+            <td>Средний и крупный бизнес</td>
+            <td>Локализация, тенге, МСБ, казахский язык, соответствие законодательству РК</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Дорожная карта</span>
+      <h2>План запуска: от интервью до партнёрской экосистемы</h2>
+      <p>Сроки — гипотеза, зависят от выбора варианта реализации и размера команды.</p>
+    </div>
+    <div class="roadmap">
+      <div class="rm-item">
+        <span class="when">4 недели</span>
+        <h3>Валидация спроса</h3>
+        <p>20–30 интервью в трёх нишах, лендинг с листом ожидания и предзаказом, сверка тарифов конкурентов. Критерий успеха: ≥30% готовы к предзаказу, 100+ заявок.</p>
+      </div>
+      <div class="rm-item">
+        <span class="when">2–3 недели</span>
+        <h3>Решение о реализации</h3>
+        <p>Сравнение трёх путей: лицензия, собственная сборка, партнёрская сборка. Юридическая проверка, расчёт стоимости токенов, бюджет MVP.</p>
+      </div>
+      <div class="rm-item">
+        <span class="when">8–10 недель</span>
+        <h3>MVP</h3>
+        <p>Конструктор, два стартовых набора, WhatsApp/Telegram и сайт, мини-CRM, шлюз к 2–3 моделям, биллинг. Критерий: новый клиент запускает бота за ≤1 день без помощи.</p>
+      </div>
+      <div class="rm-item">
+        <span class="when">6–8 недель</span>
+        <h3>Закрытая бета</h3>
+        <p>20–30 предпринимателей, замер себестоимости токенов. Критерии: доля диалогов без человека ≥60%, конверсия trial→paid ≥20%, отток ≤8%/мес.</p>
+      </div>
+      <div class="rm-item">
+        <span class="when">4–6 недель</span>
+        <h3>Коммерческий запуск</h3>
+        <p>Тарифы, оферта, политика ПДн, поддержка, база знаний, партнёрская программа. Цель: 100 платящих клиентов за первые 3 месяца.</p>
+      </div>
+      <div class="rm-item">
+        <span class="when">После запуска</span>
+        <h3>Рост и экосистема</h3>
+        <p>Маркетплейс шаблонов, white label, голос, интеграции с банками и каналами, участие в акселераторах. Цель: доля дохода партнёров ≥20%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLIANCE -->
+<section style="background:#fff">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Соответствие и риски</span>
+      <h2>Контроль встроен в продукт, а не прикручен сверху</h2>
+      <p>Юридические пункты требуют отдельного заключения юриста. Ниже — ключевые требования, которые платформа закрывает «из коробки».</p>
+    </div>
+    <div class="compliance">
+      <div class="comp">
+        <h3>Закон об ИИ РК №230-VIII</h3>
+        <p>Введён в действие с 18.01.2026, изменения — Закон №326-VIII с 25.08.2026. Нужно определить роли владельца и оператора, классификацию рисков и обязанности по прозрачности. В продукте: уведомления об ИИ, журнал событий, документация.</p>
+      </div>
+      <div class="comp">
+        <h3>Персональные данные</h3>
+        <p>Хранение ПДн в РК, согласия, трансграничные потоки к зарубежным моделям. В продукте: локальный контур хранения, минимизация данных, маскирование перед отправкой во внешние модели, договоры обработки.</p>
+      </div>
+      <div class="comp">
+        <h3>Правила мессенджеров</h3>
+        <p>Блокировки номеров, ограничения рассылок, неофициальные API. В продукте: только официальные API, согласия, лимиты, предупреждение клиентов.</p>
+      </div>
+      <div class="comp">
+        <h3>Качество казахского языка</h3>
+        <p>Ошибки в ответах снижают доверие. В продукте: тест-наборы KZ/RU, выбор моделей под язык, ручная проверка шаблонов.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact">
+  <div class="container">
+    <div class="cta">
+      <div>
+        <h2>Хотите попасть в закрытую бету?</h2>
+        <p>Оставьте заявку — включим в список ожидания, пришлём демо стартового набора по вашей нише и пригласим на короткое интервью. Это поможет нам проверить спрос и цены до запуска.</p>
+      </div>
+      <form id="leadForm">
+        <div class="field">
+          <label for="name">Имя</label>
+          <input type="text" id="name" name="name" placeholder="Как к вам обращаться" required>
+        </div>
+        <div class="field">
+          <label for="phone">Телефон или WhatsApp</label>
+          <input type="tel" id="phone" name="phone" placeholder="+7 ___ ___ __ __" required>
+        </div>
+        <div class="field">
+          <label for="niche">Ваша ниша</label>
+          <select id="niche" name="niche">
+            <option>Клиника / медцентр</option>
+            <option>Салон / услуги</option>
+            <option>Магазин / онлайн-торговля</option>
+            <option>Образование</option>
+            <option>Общепит / доставка</option>
+            <option>Начинающий ИП</option>
+            <option>Другое</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px">Отправить заявку</button>
+        <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных в соответствии с законодательством РК.</p>
+        <div class="form-success" id="formSuccess">Спасибо! Заявка получена — свяжемся с вами и пришлём демо по вашей нише.</div>
+      </form>
+
+      <div class="cta-contacts">
+        <a href="tel:+77777717707" class="contact-item">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>+7 777 771 77 07</span>
+        </a>
+        <a href="mailto:akhmetsaule5@gmail.com" class="contact-item">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>akhmetsaule5@gmail.com</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:12px">
+          <span class="logo-mark">QS</span>
+          <span>QazAI Start<small>экоплатформа быстрого старта</small></span>
+        </div>
+        <p style="font-size:14px;opacity:.8;margin:0;max-width:340px">No-code пространство, где предприниматель запускает цифровой бизнес-контур за один день: ИИ-ассистенты, каналы, CRM, шаблоны и маркетплейс.</p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="#problem">Проблема</a></li>
+          <li><a href="#product">Платформа</a></li>
+          <li><a href="#kits">Стартовые наборы</a></li>
+          <li><a href="#pricing">Тарифы</a></li>
+          <li><a href="#roadmap">Дорожная карта</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <ul class="contact-list">
+          <li>
+            <a href="tel:+77777717707" class="contact-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span>+7 777 771 77 07</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:akhmetsaule5@gmail.com" class="contact-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <span>akhmetsaule5@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <span class="contact-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Астана / Алматы</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclaimer">
+      «QazAI Start» — рабочее название, требует проверки доменного имени и товарного знака. Все цены, доли рынка, сроки и себестоимость являются рабочими гипотезами и требуют проверки на бете. Материал не является юридическим или инвестиционным заключением. Действующие субъекты МСП: 1 974,9 тыс. на 01.07.2026 (Бюро национальной статистики РК).
+    </div>
+  </div>
+</footer>
+
+<!-- Модальное окно стартового набора -->
+<div class="modal-overlay" id="kitModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="kitTitle">
+    <button class="modal-close" id="kitClose" aria-label="Закрыть">×</button>
+    <span class="tag" id="kitTag"></span>
+    <h3 id="kitTitle"></h3>
+    <div id="kitBody"></div>
+    <a href="#contact" class="btn btn-primary" id="kitCta">Хочу такой набор</a>
+  </div>
+</div>
+
+<script>
+  /* ===== Мобильное меню ===== */
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  /* ===== Форма заявки ===== */
+  const form = document.getElementById('leadForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = form.name.value.trim();
+    const phone = form.phone.value.trim();
+    if (!name || !phone) return;
+    document.getElementById('formSuccess').style.display = 'block';
+    const btn = form.querySelector('button[type="submit"]');
+    btn.textContent = 'Заявка отправлена';
+    btn.disabled = true;
+    btn.style.opacity = '.7';
+  });
+
+  /* ===== Данные стартовых наборов ===== */
+  const KITS = {
+    clinic: {
+      tag: 'Медицина',
+      title: 'Клиника / медцентр',
+      includes: [
+        'ИИ-администратор: запись, перенос, напоминания о визите',
+        'Ответы на вопросы по услугам и подготовке к приёму',
+        'Анкета пациента перед визитом',
+        'Голосовой бот для входящих звонков',
+        'Эскалация сложных случаев на администратора'
+      ],
+      channels: ['WhatsApp', 'Telegram', 'Сайт-виджет', 'Телефония / голос', 'Календарь', 'МИС / CRM (при наличии API)'],
+      time: 'Запуск: 1–2 дня',
+      note: 'Ограничения: мед. данные и ПДн обрабатываются в контуре РК; бот не ставит диагнозы и не даёт назначений; критические вопросы передаются человеку.'
+    },
+    salon: {
+      tag: 'Услуги',
+      title: 'Салон / сервис',
+      includes: [
+        'Запись, подтверждение и напоминание о визите',
+        'Сбор отзывов после визита',
+        'Повторные визиты и реактивация клиентов',
+        'Ответы на типовые вопросы (цены, адрес, мастера)'
+      ],
+      channels: ['WhatsApp', 'Instagram', 'Telegram', 'Календарь'],
+      time: 'Запуск: несколько часов',
+      note: 'Ограничения: рассылки — только по согласию клиента; соблюдаются лимиты мессенджеров.'
+    },
+    shop: {
+      tag: 'Торговля',
+      title: 'Магазин / онлайн-торговля',
+      includes: [
+        'Бот-продавец: наличие, цены, оформление заказа',
+        'Генерация описаний карточек товаров',
+        'Обработка возвратов и типовых вопросов',
+        'Передача сложных заказов менеджеру'
+      ],
+      channels: ['Сайт', 'Мессенджеры', 'Учётные системы', 'Kaspi — по официальным интерфейсам'],
+      time: 'Запуск: 1 день',
+      note: 'Ограничения: цены и наличие берутся из подтверждённой базы; запрещены выдуманные скидки и обещания.'
+    },
+    edu: {
+      tag: 'Образование',
+      title: 'Школы и репетиторы',
+      includes: [
+        'Приём заявок и запись на пробный урок',
+        'Расписание и напоминания',
+        'Сбор оплат',
+        'Ответы на вопросы родителей'
+      ],
+      channels: ['Мессенджеры', 'Календарь', 'Платежи'],
+      time: 'Запуск: 1 день',
+      note: 'Ограничения: усиленная защита данных несовершеннолетних; согласия родителей.'
+    },
+    food: {
+      tag: 'Общепит',
+      title: 'Кафе и доставка',
+      includes: [
+        'Меню, бронь столика, приём заказов',
+        'Акции и рассылки по согласию',
+        'Ответы по составу блюд и аллергенам — из подтверждённой базы'
+      ],
+      channels: ['Мессенджеры', 'POS / доставка — при наличии API'],
+      time: 'Запуск: 1 день',
+      note: 'Ограничения: информация об аллергенах — только из подтверждённой базы; никаких импровизаций.'
+    },
+    start: {
+      tag: 'С нуля',
+      title: 'Начинающий ИП',
+      includes: [
+        'Лендинг, бот и мини-CRM',
+        'Пакет шаблонов: договор, счёт, КП',
+        'Контент-план и чек-лист регистрации ИП / ТОО',
+        'Обучающая серия «запуск без программиста»'
+      ],
+      channels: ['Сайт', 'Мессенджеры', 'Платежи'],
+      time: 'Запуск: 3–7 дней',
+      note: 'Ограничения: юридические шаблоны помечены «проверить юристом»; не являются юридической консультацией.'
+    }
+  };
+
+  /* ===== Модальное окно ===== */
+  const modal = document.getElementById('kitModal');
+  const kitTag = document.getElementById('kitTag');
+  const kitTitle = document.getElementById('kitTitle');
+  const kitBody = document.getElementById('kitBody');
+  const kitClose = document.getElementById('kitClose');
+  const kitCta = document.getElementById('kitCta');
+
+  function openKit(key) {
+    const k = KITS[key];
+    if (!k) return;
+    kitTag.textContent = k.tag;
+    kitTitle.textContent = k.title;
+    kitBody.innerHTML =
+      '<h4>Что входит</h4><ul>' + k.includes.map(i => '<li>' + i + '</li>').join('') + '</ul>' +
+      '<h4>Каналы и интеграции</h4><ul>' + k.channels.map(c => '<li>' + c + '</li>').join('') + '</ul>' +
+      '<span class="modal-time">' + k.time + '</span>' +
+      '<p class="modal-note">' + k.note + '</p>';
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeKit() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.kit').forEach(card => {
+    card.addEventListener('click', () => openKit(card.dataset.kit));
+  });
+  kitClose.addEventListener('click', closeKit);
+  modal.addEventListener('click', e => { if (e.target === modal) closeKit(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeKit(); });
+  kitCta.addEventListener('click', closeKit);
+</script>
+
+</body>
+</html>
